@@ -1,0 +1,71 @@
+Prompt 1:
+"Đóng vai là một Senior Business Analyst. Khách hàng của tôi là Công ty Bán lẻ TechNova. Giám đốc yêu cầu: 'Tôi muốn một cái hệ thống web để bán hàng. Khách hàng có thể lên đó xem điện thoại, laptop, bỏ vào giỏ hàng rồi thanh toán. Cơ mà trước khi mua họ phải đăng ký tài khoản và đăng nhập nhé. Hệ thống phải bảo mật, không được để lộ thông tin khách. Về phần nhân viên, họ cần trang Admin. Nhân viên kho chỉ được thêm, sửa, xóa sản phẩm. Quản lý (Manager) được xem thống kê doanh thu và cấp quyền cho nhân viên. Khách hàng tuyệt đối không được vào trang Admin. API phải chạy nhanh, cơ sở dữ liệu không được sập.'
+Hãy bóc tách đoạn yêu cầu thô trên thành:
+1.Danh sách các Tác nhân (Actors) và vai trò của họ.
+2.Danh sách Yêu cầu chức năng (Functional Requirements - FR) phân theo từng Actor.
+3.Danh sách Yêu cầu phi chức năng (Non-functional Requirements - NFR).
+Trình bày dưới dạng Bullet points rõ ràng."
+
+Prompt 2:
+"Rất tốt. Dựa trên phân tích vừa rồi, hãy thực hiện 2 việc sau bằng cách sinh ra mã code Mermaid:
+1.Vẽ sơ đồ Use Case Diagram tổng quan thể hiện rõ 3 Actors (Customer, Inventory Staff, Manager) và các Use case tương ứng.
+2.Vẽ sơ đồ ERD (Entity Relationship Diagram) cho hệ thống. Bắt buộc phải có các bảng cốt lõi: Users, Roles, Products, Orders, Order_Items. Thể hiện rõ các mối quan hệ 1-N, N-N, Khóa chính (PK), Khóa ngoại (FK).
+Vui lòng đặt mỗi sơ đồ trong một block code Markdown riêng biệt để tôi dễ dàng copy."
+
+Prompt 3:
+"Bây giờ, hãy đóng vai một System/Business Analyst chuyên nghiệp. Tổng hợp toàn bộ các phân tích về Tác nhân, Yêu cầu chức năng, Phi chức năng và Cấu trúc dữ liệu ở trên thành một tài liệu Software Requirements Specification (SRS) chuẩn IEEE.
+Tài liệu cần có các mục chính: 1. Scope, 2. Overall Description, 3. Specific Requirements. Hãy viết với văn phong kỹ thuật, chuyên nghiệp. Không chèn các câu giao tiếp dư thừa."
+
+Prompt 4:
+"Đóng vai là Senior Java Spring Boot Developer. Dựa trên ERD của dự án TechNova (Users, Roles, Products, Orders, Order_Items), hãy viết các class Entity chuẩn JPA.
+[Ràng buộc kỹ thuật BẮT BUỘC]:
+1.Cấu hình mối quan hệ giữa Users-Roles và Orders-Order_Items.
+2.Bắt buộc phải sử dụng FetchType.LAZY cho tất cả các quan hệ.
+3.Để giải quyết triệt để bài toán N+1 Query, hãy viết kèm các file Repository (ví dụ UserRepository, OrderRepository) và sử dụng annotation @EntityGraph khi cần truy vấn dữ liệu liên quan (ví dụ lấy User kèm Role, lấy Order kèm Items).
+Cung cấp mã nguồn Java chi tiết."
+
+Prompt 5:
+"Tiếp tục viết cấu hình bảo mật. Hệ thống cần sử dụng Spring Security 6 và JWT Token.
+[Yêu cầu phân quyền RBAC]:
+1. /api/v1/public/**: Permit All.
+2. /api/v1/admin/products/**: Yêu cầu quyền 'STAFF' hoặc 'MANAGER'.
+3. /api/v1/admin/users/**: Yêu cầu quyền 'MANAGER'.
+[Ràng buộc Custom Exception]:
+Không sử dụng lỗi HTML mặc định của Spring. Hãy viết các class custom cho AuthenticationEntryPoint (Xử lý lỗi 401 Unauthorized khi thiếu token) và AccessDeniedHandler (Xử lý lỗi 403 Forbidden khi sai quyền) để trả về lỗi dưới định dạng JSON (VD: { "status": 401, "message": "Unauthorized access" }).
+Cung cấp mã cấu hình SecurityConfig, JwtAuthenticationFilter và các class xử lý Exception."
+
+Prompt 6:
+"Cuối cùng, hãy viết mã cho API quản lý Sản phẩm (Product) ở tầng Controller, Service, và DTO.
+[Ràng buộc Validation]:
+Sử dụng Jakarta Validation trong DTO: Tên sản phẩm (@NotBlank), Giá tiền (@Positive và @NotNull).
+Viết @RestController với endpoint POST /api/v1/admin/products có @Valid DTO đầu vào, gọi xuống Service để lưu sản phẩm và trả về ResponseEntity chuẩn REST. Đảm bảo cấu trúc Clean Code, không để lộ logic nghiệp vụ ra Controller."
+
+Prompt 7:
+[Vai trò]
+Hãy đóng vai trò là một Senior QA Automation Engineer và Java Tech Lead xuất sắc, có khả năng phân tích hệ thống lớn. 
+
+[Mục tiêu]
+Nhiệm vụ của bạn là quét toàn bộ mã nguồn của dự án trong Workspace này, lập một Kế hoạch Kiểm thử (Test Plan) chi tiết, sau đó tự động viết toàn bộ Unit Test cho các lớp nghiệp vụ cốt lõi (Services, Controllers, Utilities).
+
+[Ngữ cảnh]
+Bạn đang hoạt động trong Antigravity IDE với quyền lập chỉ mục (index) và chỉnh sửa tệp tin toàn dự án (Cross-file context). Hệ thống hiện tại đang thiếu độ bao phủ kiểm thử (Test Coverage), tôi cần bạn giúp đưa dự án đạt chuẩn mức độ bao phủ > 80% để chuẩn bị đưa lên Production.
+
+[Ràng buộc Kỹ thuật Sống còn]
+1. Framework: Bắt buộc sử dụng JUnit 5 và Mockito.
+2. Cấu trúc Test: Mọi phương thức test phải tuân thủ nghiêm ngặt mô hình AAA (Arrange - Act - Assert). Bắt buộc phải có comment tiếng Anh/Việt rõ ràng đánh dấu 3 phần này trong code.
+3. Kịch bản (Test Cases): Phải bao phủ đầy đủ cả Happy Path (luồng chạy thành công), Edge Cases (điều kiện biên) và Exception Path (luồng văng lỗi).
+4. Dependency Mocking: Các lớp phụ thuộc như Repository, External APIs, hay Database calls BẮT BUỘC phải được Mock (dùng @Mock, @InjectMocks) để đảm bảo Unit Test chạy nhanh và độc lập. Tuyệt đối không gọi DB thật.
+5. Clean Code: Đặt tên phương thức test rõ nghĩa (VD: testFunctionName_Condition_ExpectedResult).
+
+[Luồng thực thi chuẩn - Chain of Thought]
+Bạn phải thực thi theo đúng các bước sau và KHÔNG ĐƯỢC làm gộp:
+
+- BƯỚC 1 - LẬP CHỈ MỤC & ĐÁNH GIÁ: Quét toàn bộ thư mục `src/main/java`. Xác định các class quan trọng nhất chứa business logic (đặc biệt là tầng Service).
+- BƯỚC 2 - LẬP KẾ HOẠCH (TEST PLAN): In ra màn hình một bảng kế hoạch chi tiết bao gồm: 
+  + Danh sách các class sẽ được viết test.
+  + Các Dependencies cần phải Mock của từng class.
+  + Các Test Cases cốt lõi dự kiến sẽ viết cho mỗi hàm.
+- BƯỚC 3 - CHỜ PHÊ DUYỆT: Tạm dừng lại tại Bước 2 và hỏi tôi: "Bạn có đồng ý với kế hoạch này không? Nếu đồng ý, tôi sẽ tiến hành sinh mã nguồn."
+- BƯỚC 4 - THỰC THI (Chỉ làm khi tôi đồng ý): Tiến hành tạo các file `*Test.java` tương ứng trong thư mục `src/test/java` và viết mã nguồn hoàn chỉnh theo từng module để tránh quá tải.
+
+Bây giờ, hãy bắt đầu thực thi Bước 1 và Bước 2!
